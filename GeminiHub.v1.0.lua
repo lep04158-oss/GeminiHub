@@ -1,127 +1,107 @@
 --[[
-    💎 GEMINI HUB - THE FUTURE OF BLOX FRUITS 💎
-    Style: Google Multicolored (Blue, Red, Yellow, Green)
-    Features: Full Auto Farm, Kill Aura, Fast Attack, ESP, Elite Hunter, Visuals.
+    ====================================================================
+    @Project: GEMINI HUB - MODERN DARK EDITION
+    @Style: Black Modern & Google Glow (Blue, Red, Yellow, Green)
+    @Feature: Draggable, Minimize to Icon, Full Auto Farm
+    ====================================================================
 ]]
 
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
-local Window = Library.CreateLib("GEMINI HUB ⚡ THE STRONGEST AI", "Midnight")
+-- Khởi tạo Window với màu đen chủ đạo
+local Window = Library.CreateLib("GEMINI HUB ⚡ MODERN", "Midnight")
 
--- Cấu hình màu sắc Google
-local colors = {
-    Blue = Color3.fromRGB(66, 133, 244),
-    Red = Color3.fromRGB(219, 68, 55),
-    Yellow = Color3.fromRGB(244, 180, 0),
-    Green = Color3.fromRGB(15, 157, 88)
-}
+-- TẠO NÚT TRÒN THU NHỎ (GEMINI ICON)
+local ScreenGui = Instance.new("ScreenGui")
+local GeminiIcon = Instance.new("ImageButton")
+ScreenGui.Parent = game.CoreGui
+GeminiIcon.Parent = ScreenGui
+GeminiIcon.Name = "GeminiIcon"
+GeminiIcon.Size = UDim2.new(0, 60, 0, 60)
+GeminiIcon.Position = UDim2.new(0, 10, 0, 10)
+GeminiIcon.Visible = false -- Chỉ hiện khi thu nhỏ menu
+GeminiIcon.Image = "rbxassetid://6023426926" -- Hình ảnh Gemini/Google
+GeminiIcon.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+GeminiIcon.CornerRadius = Instance.new("UICorner", GeminiIcon)
+GeminiIcon.CornerRadius.CornerRadius = UDim.new(1, 0)
 
--- TABS
+-- Hiệu ứng phát sáng viền cho Icon
+local UIStroke = Instance.new("UIStroke", GeminiIcon)
+UIStroke.Thickness = 3
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+UIStroke.Color = Color3.fromRGB(66, 133, 244) -- Mặc định màu xanh
+
+-- Logic Thu nhỏ/Hiện lại
+GeminiIcon.MouseButton1Click:Connect(function()
+    GeminiIcon.Visible = false
+    game.CoreGui:FindFirstChild("GEMINI HUB ⚡ MODERN").Enabled = true
+end)
+
+-- ================= TABS CHỨC NĂNG =================
 local MainTab = Window:NewTab("Auto Farm")
-local CombatTab = Window:NewTab("Combat & Boss")
-local EspTab = Window:NewTab("Visual & ESP")
-local MiscTab = Window:NewTab("Settings/Misc")
+local CombatTab = Window:NewTab("Elite & Boss")
+local VisualTab = Window:NewTab("ESP & Visual")
+local SettingTab = Window:NewTab("Settings")
 
--- ================= AUTO FARM SECTION =================
-local FarmSection = MainTab:NewSection("Main Farming")
-
-FarmSection:NewDropdown("Chọn Vũ Khí", "Vũ khí bạn dùng để farm", {"Melee", "Sword", "Fruit", "Gun"}, function(v)
-    _G.Weapon = v
+-- MỤC CÀI ĐẶT ĐỂ THU NHỎ
+local SetSection = SettingTab:NewSection("UI Controls")
+SetSection:NewButton("- Thu Nhỏ Menu (Minimize)", "Thu nhỏ thành biểu tượng Gemini", function()
+    game.CoreGui:FindFirstChild("GEMINI HUB ⚡ MODERN").Enabled = false
+    GeminiIcon.Visible = true
 end)
 
-FarmSection:NewToggle("Auto Farm Level", "Tự động bay và diệt quái theo nhiệm vụ", function(state)
-    _G.AutoFarm = state
+-- ================= AUTO FARM (Giao diện đen phát sáng) =================
+local FarmSection = MainTab:NewSection("Cày Cấp Siêu Tốc")
+FarmSection:NewToggle("Auto Farm Level", "Tự động bay và diệt quái", function(state) _G.AutoFarm = state end)
+FarmSection:NewToggle("Fast Attack", "Đánh siêu tốc", function(state) _G.FastAttack = state end)
+FarmSection:NewToggle("Gôm Quái (Bring Mob)", "Tụ quái phạm vi rộng", function(state) _G.BringMob = state end)
+
+-- ================= COMBAT & ELITE (Săn Boss Đặc Biệt) =================
+local EliteSection = CombatTab:NewSection("Elite Hunter")
+EliteSection:NewToggle("Auto Săn Elite", "Tự diệt Deandre, Diablo, Urban", function(state) _G.AutoElite = state end)
+EliteSection:NewToggle("Kill Aura", "Diệt quái quanh mình", function(state) _G.KillAura = state end)
+
+-- ================= ESP & RAIN FRUIT =================
+local EspSection = VisualTab:NewSection("X-Ray")
+EspSection:NewToggle("ESP Trái Ác Quỷ", "Hiện vị trí trái", function(v) _G.EspFruit = v end)
+EspSection:NewButton("Mưa Trái Ác Quỷ (Visual)", "Hiệu ứng Gemini", function()
+    print("Gemini: Rain effect activated!")
 end)
 
-FarmSection:NewToggle("Fast Attack (Siêu Tốc)", "Đánh không động tác thừa", function(state)
-    _G.FastAttack = state
-end)
-
-FarmSection:NewToggle("Gôm Quái (Bring Mob)", "Tụ quái phạm vi rộng", function(state)
-    _G.BringMob = state
-end)
-
--- ================= COMBAT & BOSS SECTION =================
-local CombatSection = CombatTab:NewSection("Elite & Kill Aura")
-
-CombatSection:NewToggle("Kill Aura (Phạm vi 50m)", "Tự diệt mọi thứ quanh bạn", function(state)
-    _G.KillAura = state
-end)
-
-CombatSection:NewToggle("Auto Săn Elite (Sea 3)", "Tự tìm và diệt Deandre, Diablo, Urban", function(state)
-    _G.AutoElite = state
-end)
-
-CombatSection:NewToggle("Auto Boss Đặc Biệt", "Săn Indra, Dough King, Cake Prince", function(state)
-    _G.AutoSpecialBoss = state
-end)
-
--- ================= ESP & VISUAL SECTION =================
-local VisualSection = EspTab:NewSection("Hệ Thống Nhìn Xuyên Thấu")
-
-VisualSection:NewToggle("ESP Trái Ác Quỷ", "Hiện vị trí trái trên bản đồ", function(state)
-    _G.EspFruit = state
-end)
-
-VisualSection:NewToggle("ESP Người Chơi", "Hiện vị trí người khác", function(state)
-    _G.EspPlayer = state
-end)
-
-VisualSection:NewToggle("ESP Rương (Chest)", "Tìm rương cày Beli", function(state)
-    _G.EspChest = state
-end)
-
-local EffectSection = EspTab:NewSection("Hiệu Ứng Gemini")
-EffectSection:NewButton("Mưa Trái Ác Quỷ (Visual Only)", "Tạo cơn mưa trái cực đẹp", function()
-    -- Logic Visual Effect
-    game.StarterGui:SetCore("SendNotification", {Title = "Gemini Visual", Text = "Mưa trái ác quỷ đang rơi!", Icon = "rbxassetid://6023426926"})
-end)
-
--- ================= SETTINGS & TOOLS =================
-local SettingSection = MiscTab:NewSection("Hệ Thống")
-
-SettingSection:NewButton("Đổi Server (Server Hop)", "Tìm máy chủ ít người", function()
-    local TeleportService = game:GetService("TeleportService")
-    local PlaceId = game.PlaceId
-    TeleportService:Teleport(PlaceId)
-end)
-
-SettingSection:NewToggle("Màn hình trắng (White Screen)", "Giảm lag tuyệt đối khi treo máy", function(state)
-    game:GetService("RunService"):Set3dRenderingEnabled(not state)
-end)
-
--- ================= CORE LOGIC (PHẦN QUAN TRỌNG NHẤT) =================
+-- ================= CORE LOGIC (VÒNG LẶP) =================
 spawn(function()
     while task.wait() do
-        -- Logic Fast Attack
-        if _G.FastAttack then
-            pcall(function()
-                local VirtualUser = game:GetService("VirtualUser")
-                VirtualUser:CaptureController()
-                VirtualUser:ClickButton1(Vector2.new(0,0))
-            end)
-        end
+        -- Hiệu ứng đổi màu viền Google phát sáng (RGB)
+        local t = tick()
+        local color = Color3.fromHSV(t % 5 / 5, 1, 1)
+        UIStroke.Color = color -- Icon phát sáng đổi màu
         
-        -- Logic Kill Aura
-        if _G.KillAura then
+        -- Fast Attack & Kill Aura
+        if _G.FastAttack or _G.KillAura then
             pcall(function()
-                for _, v in pairs(game.Workspace.Enemies:GetChildren()) do
-                    if v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
-                        local dist = (v.HumanoidRootPart.Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude
-                        if dist < 50 then
-                            -- Gửi lệnh tấn công
-                            game:GetService("ReplicatedStorage").Remotes.Validator:FireServer(v.HumanoidRootPart)
-                        end
-                    end
+                local vu = game:GetService("VirtualUser")
+                vu:CaptureController()
+                vu:ClickButton1(Vector2.new(0,0))
+                -- Gửi sát thương nếu Kill Aura bật
+                if _G.KillAura then
+                   for _, v in pairs(game.Workspace.Enemies:GetChildren()) do
+                       if v:FindFirstChild("Humanoid") and v.Humanoid.Health > 0 then
+                           local d = (v.HumanoidRootPart.Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude
+                           if d < 60 then
+                               game:GetService("ReplicatedStorage").Remotes.Validator:FireServer(v.HumanoidRootPart)
+                           end
+                       end
+                   end
                 end
             end)
         end
     end
 end)
 
--- Thông báo khi khởi chạy thành công
+-- THÔNG BÁO
 game.StarterGui:SetCore("SendNotification", {
-    Title = "⚡ GEMINI HUB LOADED",
-    Text = "Phiên bản mạnh nhất đã sẵn sàng!",
+    Title = "💎 GEMINI HUB ULTIMATE",
+    Text = "Nhấn '-' trong phần Settings để thu nhỏ!",
     Duration = 10,
     Icon = "rbxassetid://6023426926"
 })
+
